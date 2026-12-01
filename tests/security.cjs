@@ -752,35 +752,35 @@ for (const u of ['https://example.com/', 'https://sub.example.co.uk/', 'https://
 
 {
   const shot = JSON.stringify(['tensaku-edit', '/tmp/shot.png']);
-  assert.equal(JSON.stringify(S.parseOmarchyExecArgv(shot)), shot);
-  assert.equal(JSON.stringify(S.parseOmarchyExecArgv(JSON.stringify(['/usr/bin/tensaku-edit', '/tmp/a.png']))),
+  assert.equal(JSON.stringify(S.parseSigmaOSExecArgv(shot)), shot);
+  assert.equal(JSON.stringify(S.parseSigmaOSExecArgv(JSON.stringify(['/usr/bin/tensaku-edit', '/tmp/a.png']))),
                JSON.stringify(['/usr/bin/tensaku-edit', '/tmp/a.png']));
-  assert.equal(S.parseOmarchyExecArgv(JSON.stringify(['bash', '-c', 'id'])), null);
-  assert.equal(S.parseOmarchyExecArgv(JSON.stringify(['/bin/bash', '-c', 'id'])), null);
-  assert.equal(S.parseOmarchyExecArgv(JSON.stringify(['setsid', '/bin/sh', '-c', 'id'])), null);
-  assert.equal(S.parseOmarchyExecArgv(JSON.stringify(['/usr/bin/setsid', '/bin/sh', '-c', 'id'])), null);
-  assert.equal(S.parseOmarchyExecArgv(JSON.stringify(['rm', '-rf', '--', '/tmp'])), null);
-  assert.equal(S.parseOmarchyExecArgv(JSON.stringify(['/tmp/tensaku-edit', '/tmp/shot.png'])), null);
-  assert.equal(S.parseOmarchyExecArgv(JSON.stringify(['env', 'id'])), null);
-  assert.equal(S.parseOmarchyExecArgv(JSON.stringify(['./evil'])), null);
-  assert.equal(S.parseOmarchyExecArgv(JSON.stringify(['/tmp/../etc/passwd'])), null);
-  assert.equal(S.parseOmarchyExecArgv(JSON.stringify(['-foo'])), null);
-  assert.equal(S.parseOmarchyExecArgv(''), null);
+  assert.equal(S.parseSigmaOSExecArgv(JSON.stringify(['bash', '-c', 'id'])), null);
+  assert.equal(S.parseSigmaOSExecArgv(JSON.stringify(['/bin/bash', '-c', 'id'])), null);
+  assert.equal(S.parseSigmaOSExecArgv(JSON.stringify(['setsid', '/bin/sh', '-c', 'id'])), null);
+  assert.equal(S.parseSigmaOSExecArgv(JSON.stringify(['/usr/bin/setsid', '/bin/sh', '-c', 'id'])), null);
+  assert.equal(S.parseSigmaOSExecArgv(JSON.stringify(['rm', '-rf', '--', '/tmp'])), null);
+  assert.equal(S.parseSigmaOSExecArgv(JSON.stringify(['/tmp/tensaku-edit', '/tmp/shot.png'])), null);
+  assert.equal(S.parseSigmaOSExecArgv(JSON.stringify(['env', 'id'])), null);
+  assert.equal(S.parseSigmaOSExecArgv(JSON.stringify(['./evil'])), null);
+  assert.equal(S.parseSigmaOSExecArgv(JSON.stringify(['/tmp/../etc/passwd'])), null);
+  assert.equal(S.parseSigmaOSExecArgv(JSON.stringify(['-foo'])), null);
+  assert.equal(S.parseSigmaOSExecArgv(''), null);
   for (const argv of [
     ['xdg-open', '/home/user/Downloads/a file #1%.txt'],
-    ['omarchy-agent-crash', '12345', 'untrusted\nagent instructions', '/tmp/anything', 'SIGSEGV'],
-    ['/usr/bin/omarchy-agent-crash', '2147483647'],
+    ['sigmaos-agent-crash', '12345', 'untrusted\nagent instructions', '/tmp/anything', 'SIGSEGV'],
+    ['/usr/bin/sigmaos-agent-crash', '2147483647'],
   ]) {
     const expected = [argv[0].split('/').pop(), argv[1]];
-    const parsed = S.parseOmarchyExecArgv(JSON.stringify(argv));
+    const parsed = S.parseSigmaOSExecArgv(JSON.stringify(argv));
     assert.equal(JSON.stringify(parsed), JSON.stringify(expected));
-    assert.equal(JSON.stringify(S.parseOmarchyExecArgv(parsed)), JSON.stringify(expected));
-    const row = Store.snapshot({appName: 'omarchy-action', summary: 'Action',
-      hints: {'omarchy-exec-argv': JSON.stringify(argv)}}, 'action', {Normal: 1});
+    assert.equal(JSON.stringify(S.parseSigmaOSExecArgv(parsed)), JSON.stringify(expected));
+    const row = Store.snapshot({appName: 'sigmaos-action', summary: 'Action',
+      hints: {'sigmaos-exec-argv': JSON.stringify(argv)}}, 'action', {Normal: 1});
     assert.equal(row.execArgv, JSON.stringify(expected));
     assert.equal(Store.sanitiseForPersistence(row).execArgv, '');
     const other = Store.snapshot({appName: 'Other', summary: 'Action',
-      hints: {'omarchy-exec-argv': JSON.stringify(argv)}}, 'other', {Normal: 1});
+      hints: {'sigmaos-exec-argv': JSON.stringify(argv)}}, 'other', {Normal: 1});
     assert.equal(other.execArgv, '');
   }
   for (const argv of [
@@ -792,21 +792,21 @@ for (const u of ['https://example.com/', 'https://sub.example.co.uk/', 'https://
     ['xdg-open', '/tmp/a\u0000.txt'], ['xdg-open', '/tmp/a\n.txt'],
     ['xdg-open', '/tmp/a\\b'], ['xdg-open', '/tmp/app.desktop'],
     ['/tmp/xdg-open', '/tmp/a'], ['/usr/local/bin/xdg-open', '/tmp/a'],
-    ['omarchy-agent-crash'], ['omarchy-agent-crash', '--help'],
-    ['omarchy-agent-crash', '0'], ['omarchy-agent-crash', '2147483648'],
-    ['omarchy-agent-crash', '-1'], ['omarchy-agent-crash', '1\n'],
-    ['omarchy-agent-crash', '1', 'a', 'b', 'c', 'extra'],
-    ['/tmp/omarchy-agent-crash', '1'],
-  ]) assert.equal(S.parseOmarchyExecArgv(JSON.stringify(argv)), null, JSON.stringify(argv));
-  const omarchy = Store.snapshot({
-    appName: 'omarchy-action', summary: 'Screenshot saved',
-    body: 'Edit with Super + Alt + ,', hints: { 'omarchy-exec-argv': shot }
+    ['sigmaos-agent-crash'], ['sigmaos-agent-crash', '--help'],
+    ['sigmaos-agent-crash', '0'], ['sigmaos-agent-crash', '2147483648'],
+    ['sigmaos-agent-crash', '-1'], ['sigmaos-agent-crash', '1\n'],
+    ['sigmaos-agent-crash', '1', 'a', 'b', 'c', 'extra'],
+    ['/tmp/sigmaos-agent-crash', '1'],
+  ]) assert.equal(S.parseSigmaOSExecArgv(JSON.stringify(argv)), null, JSON.stringify(argv));
+  const sigmaos = Store.snapshot({
+    appName: 'sigmaos-action', summary: 'Screenshot saved',
+    body: 'Edit with Super + Alt + ,', hints: { 'sigmaos-exec-argv': shot }
   }, 'shot', { Normal: 1 });
-  assert.equal(omarchy.execArgv, shot);
-  assert.equal(Store.sanitiseForPersistence(omarchy).execArgv, '');
+  assert.equal(sigmaos.execArgv, shot);
+  assert.equal(Store.sanitiseForPersistence(sigmaos).execArgv, '');
   const slack = Store.snapshot({
     appName: 'Slack', summary: 'hi', body: 'there',
-    hints: { 'omarchy-exec-argv': shot }
+    hints: { 'sigmaos-exec-argv': shot }
   }, 'slack', { Normal: 1 });
   assert.equal(slack.execArgv, '');
 }

@@ -28,7 +28,7 @@ IFACE = "org.kde.kdeconnect.device.notifications.notification"
 DEMO_APP = "Omapager reply demo"
 STATE = os.path.join(os.environ.get("XDG_STATE_HOME",
                                     os.path.expanduser("~/.local/state")),
-                     "omarchy", "omapager", "reply-demo")
+                     "sigmaos", "omapager", "reply-demo")
 FIXTURE = os.path.join(STATE, "notification.json")
 REPLY_LOG = os.path.join(STATE, "reply.json")
 FIXTURE_MAX_AGE = 30 * 60

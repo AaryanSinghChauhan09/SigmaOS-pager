@@ -49,8 +49,8 @@ function snapshot(n, key, urgencyEnum) {
   // What the card can offer to do. Scanned from the lifted body, so a Chrome
   // notification does not offer to open the site it announced itself with.
   var found = Detect.scan(id.summary, id.body)
-  var parsedExec = raw.app === "omarchy-action"
-    ? Security.parseOmarchyExecArgv(hints["omarchy-exec-argv"])
+  var parsedExec = raw.app === "sigmaos-action"
+    ? Security.parseSigmaOSExecArgv(hints["sigmaos-exec-argv"])
     : null
   return normalise({
     key: key,

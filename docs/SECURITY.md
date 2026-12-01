@@ -19,7 +19,7 @@ If private reporting is unavailable, contact the maintainer privately to arrange
 a channel before sending a reproduction. Do not disclose credentials, real OTPs,
 personal notification histories or private D-Bus captures in public issues.
 
-Provide the exact commit, Omarchy/Qt/Python versions, a synthetic reproduction,
+Provide the exact commit, SigmaOS/Qt/Python versions, a synthetic reproduction,
 expected/actual behavior, affected capability and redacted sandbox probe status.
 Coordinate disclosure after a fix and regression test are available. There is
 currently no staffed response-time guarantee. Maintainers should acknowledge

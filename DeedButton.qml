@@ -1,6 +1,6 @@
 // One thing a notification can do, as a button with its name on it.
 //
-// Omarchy's own Button, not a shape of our own: it carries the theme's control
+// SigmaOS's own Button, not a shape of our own: it carries the theme's control
 // fills, border specs, focus ring and padding, all of which come from
 // [controls] in the theme's shell.toml. A hand-rolled pill looked close on one
 // theme and wrong on the next, and it quietly ignored every control token the

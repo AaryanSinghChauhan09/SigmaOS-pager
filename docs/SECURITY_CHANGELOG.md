@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Honour Omarchy screenshot toasts' `omarchy-exec-argv` on click and Super+Alt+,.
+- Honour SigmaOS screenshot toasts' `sigmaos-exec-argv` on click and Super+Alt+,.
   Allowlist tensaku-edit, tensaku, satty, swappy and omasnap as a bare name or
   under /usr/bin and /usr/local/bin. Drop the argv from history. App names
   remain claims.
@@ -36,7 +36,7 @@ are not a claim of marketplace verification or a comprehensive security audit.
 - Keep the independent JS redaction scan separate from display previews. Strip
   tag-shaped content before code detection so long literal attributes cannot
   move legacy or raw-only codes outside the keyword window. Regression checks
-  cover both entry shapes; a private Omarchy lab verified a redacted Recent card.
+  cover both entry shapes; a private SigmaOS lab verified a redacted Recent card.
 
 ### Maintainer follow-up — 2026-09-11
 
@@ -57,7 +57,7 @@ Follow-up to PR #4 at `8f3a16cef4d4f05860b7fe7b4808c0eba189797a`:
 - Try the next validated address when socket creation fails, without another
   DNS lookup or falling through a TLS validation failure.
 
-Focused regressions and a private Omarchy lab exercised held replacements at
+Focused regressions and a private SigmaOS lab exercised held replacements at
 capacity, cancellation, replay limits, ordinary-message persistence and restored
 offer rendering. No real phone, external URL or clipboard action was used.
 

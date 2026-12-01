@@ -26,8 +26,8 @@ import warnings
 from omapager_http import fetch as get, parse_url, public_hostname
 from omapager_files import private_dir, write_bytes, write_json, read_json
 
-CONFIG = os.path.expanduser("~/.config/omarchy/omapager/icons")
-CACHE = os.path.expanduser("~/.local/state/omarchy/omapager/icons")
+CONFIG = os.path.expanduser("~/.config/sigmaos/omapager/icons")
+CACHE = os.path.expanduser("~/.local/state/sigmaos/omapager/icons")
 INDEX = os.path.join(CACHE, "index.json")
 RETRY_AFTER = 7 * 86400          # do not hammer a site that has no icon
 
@@ -176,7 +176,7 @@ def slug(text):
 
 # ---------------------------------------------------------------- 1. yours
 def from_config(names):
-    """~/.config/omarchy/omapager/icons/<name>.png - drop a file in, done."""
+    """~/.config/sigmaos/omapager/icons/<name>.png - drop a file in, done."""
     for name in names:
         for ext in EXTS:
             path = os.path.join(CONFIG, slug(name) + ext)

@@ -56,7 +56,7 @@ class HelperModes(unittest.TestCase):
         self.home = self.root / "home"
         self.home.mkdir()
         self.runner.HOME_DIR = self.home
-        self.runner.STATE = self.home / ".local/state/omarchy/omapager"
+        self.runner.STATE = self.home / ".local/state/sigmaos/omapager"
 
     def tearDown(self):
         self.temp.cleanup()

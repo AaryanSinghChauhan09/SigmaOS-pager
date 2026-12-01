@@ -1,7 +1,7 @@
-// Omapager - notifications for Omarchy.
+// Omapager - notifications for SigmaOS.
 //
 // This file IS the notification daemon: Quickshell's NotificationServer owns
-// org.freedesktop.Notifications, so omarchy.notifications must be listed in
+// org.freedesktop.Notifications, so sigmaos.notifications must be listed in
 // shell.json's disabledPlugins or the two fight over the bus name.
 //
 // Stage 1 is deliberately plain: take the bus, hold the notifications, draw one
@@ -25,7 +25,7 @@ import "Markup.js" as Markup
 Item {
   id: service
 
-  // Injected by omarchy-shell's service loader.
+  // Injected by sigmaos-shell's service loader.
   property var shell: null
 
   readonly property string home: Quickshell.env("HOME")
@@ -1433,7 +1433,7 @@ Item {
   // Which open window is already showing the thing that notified you.
   // Senders come in two shapes and need two different answers:
   //
-  //   web.whatsapp.com   an Omarchy web app, which writes its host straight
+  //   web.whatsapp.com   an SigmaOS web app, which writes its host straight
   //                      into its class: "chrome-web.whatsapp.com__-Default"
   //   app.slack.com      a tab in an ordinary browser, whose class says only
   //                      which browser it is ("chrome-work"). Nothing about
@@ -1613,7 +1613,7 @@ Item {
   }
 
   function runExecArgv(argv) {
-    if (argv[0] === "xdg-open" || argv[0] === "omarchy-agent-crash")
+    if (argv[0] === "xdg-open" || argv[0] === "sigmaos-agent-crash")
       Quickshell.execDetached(["/usr/bin/python3", "-I", service.actionBin].concat(argv))
     else
       Quickshell.execDetached(argv[0].charAt(0) === "/" ? argv : ["/usr/bin/env"].concat(argv))
@@ -1622,7 +1622,7 @@ Item {
   function activate(key) {
     var at = rowIndexFor(key)
     var row = at >= 0 ? toasts.get(at) : null
-    var argv = Security.parseOmarchyExecArgv(row ? row.execArgv : "")
+    var argv = Security.parseSigmaOSExecArgv(row ? row.execArgv : "")
     if (argv) {
       runExecArgv(argv)
       closeToast(key, "activated")
@@ -1779,7 +1779,7 @@ Item {
   // and the offer is a click, never automatic.
   Process { id: clipProc; running: false }
 
-  // wl-copy is not an Omarchy dependency - it arrives with some other package
+  // wl-copy is not an SigmaOS dependency - it arrives with some other package
   // or it does not arrive at all - so the copy buttons cannot assume it. Probed
   // once at startup: the answer cannot change while the shell is running, and a
   // button that has to shell out before it knows whether it works is a button
@@ -1793,7 +1793,7 @@ Item {
   }
 
   // A verification code is not clipboard history material. wl-copy's
-  // --sensitive marks it, and Omarchy's clipboard capture skips anything
+  // --sensitive marks it, and SigmaOS's clipboard capture skips anything
   // carrying that hint - so the code is pasteable but never recorded. It is
   // also cleared once it has had time to be used, the way a phone does it.
   property string secretHeld: ""
@@ -1803,7 +1803,7 @@ Item {
     if (!value || value.length > (sensitive ? 64 : 4096)) return
 
     // Without wl-copy, Qt holds the selection instead. That loses --sensitive,
-    // but it loses nothing real: Omarchy's clipboard history is wl-paste
+    // but it loses nothing real: SigmaOS's clipboard history is wl-paste
     // --watch, as is every other Wayland clipboard manager here, so if wl-copy
     // is absent there is no history for the code to land in. What matters is
     // that the button still works - saying "Copied" and copying nothing is the
@@ -2155,16 +2155,16 @@ Item {
 
   // ---------------------------------------------------- the stock keybindings
   //
-  // Omarchy ships five global bindings on the comma key, and every one of them
+  // SigmaOS ships five global bindings on the comma key, and every one of them
   // talks to the IPC target `notifications` - dismiss one, dismiss all, invoke
   // the last, replay history, and the silencing toggle that
-  // omarchy-toggle-notification-silencing drives. Disabling the built-in
+  // sigmaos-toggle-notification-silencing drives. Disabling the built-in
   // service to run this one takes that target away with it, so all five go
   // quietly dead: the keys still fire, the shell answers "target not found",
   // and nothing tells you why.
   //
   // So omapager answers to it as well. The names and return values are the
-  // built-in service's, not ours, because the callers are Omarchy's.
+  // built-in service's, not ours, because the callers are SigmaOS's.
   IpcHandler {
     target: "notifications"
 
@@ -2214,7 +2214,7 @@ Item {
       return "ok"
     }
 
-    // Used by Omarchy's first-run notifications to take their own card off
+    // Used by SigmaOS's first-run notifications to take their own card off
     // the screen once its action has been clicked.
     function dismiss(summary: string): string {
       var needle = String(summary || "")

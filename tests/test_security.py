@@ -43,7 +43,7 @@ class Storage(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual({row['key']: row['body'] for row in json.loads(result.stdout)},
                          {'code': '[redacted]', 'codes': '[redacted]'})
-        history = self.home/'.local/state/omarchy/omapager/history'
+        history = self.home/'.local/state/sigmaos/omapager/history'
         for path in history.glob('*.json'):
             row = json.loads(path.read_text())
             self.assertEqual(row['summary'], 'Verification notification')
@@ -51,11 +51,11 @@ class Storage(unittest.TestCase):
             for secret in ('938271', '&#57;38271', '938 271', '/etc/passwd'):
                 self.assertNotIn(secret, path.read_text())
             self.assertEqual(path.stat().st_mode & 0o777, 0o600)
-        self.assertEqual((self.home/'.local/state/omarchy/omapager').stat().st_mode & 0o777, 0o700)
+        self.assertEqual((self.home/'.local/state/sigmaos/omapager').stat().st_mode & 0o777, 0o700)
     def test_exec_argv_is_not_persisted(self):
         entry = {
             'key': 'shot',
-            'app': 'omarchy-action',
+            'app': 'sigmaos-action',
             'summary': 'Screenshot saved',
             'body': 'Edit with Super + Alt + ,',
             'execArgv': json.dumps(['tensaku-edit', '/tmp/shot.png']),
@@ -77,14 +77,14 @@ class Storage(unittest.TestCase):
     def test_symlink_and_oversize(self):
         self.run_store('restore')
         victim=self.home/'victim';victim.write_text('untouched')
-        live=self.home/'.local/state/omarchy/omapager/live'
+        live=self.home/'.local/state/sigmaos/omapager/live'
         (live/'n1.json').symlink_to(victim)
         self.assertNotEqual(self.run_store('put',payload={'key':'n1','body':'x'}).returncode,0)
         self.assertEqual(victim.read_text(),'untouched')
         self.assertNotEqual(self.run_store('put',payload={'key':'../../escape','body':'x'}).returncode,0)
         self.assertNotEqual(self.run_store('put',payload={'key':'n2','body':'x'*70000}).returncode,0)
     def test_directory_symlink(self):
-        root=self.home/'.local/state/omarchy';root.mkdir(parents=True)
+        root=self.home/'.local/state/sigmaos';root.mkdir(parents=True)
         target=self.home/'victim';target.mkdir()
         (root/'omapager').symlink_to(target,target_is_directory=True)
         self.assertNotEqual(self.run_store('put',payload={'key':'n1'}).returncode,0)
@@ -102,7 +102,7 @@ class Storage(unittest.TestCase):
             ('Settings', 'PIN configuration updated', 'Settings saved'),
         ]
         self.assertEqual(self.run_store('restore').returncode, 0)
-        state = self.home/'.local/state/omarchy/omapager'
+        state = self.home/'.local/state/sigmaos/omapager'
         stamp = int(time.time() * 1000)
         for i, (app, summary, body) in enumerate(cases):
             # Real production rows carry numbered keys and derived lowercase
@@ -150,7 +150,7 @@ class Storage(unittest.TestCase):
             {'rawBody': 'Your OTP is 938\n271', 'body': 'Open the app'},
         ]
         self.assertEqual(self.run_store('restore').returncode, 0)
-        state = self.home/'.local/state/omarchy/omapager'
+        state = self.home/'.local/state/sigmaos/omapager'
         stamp = int(time.time() * 1000)
         for mode in ('put', 'legacy-live', 'legacy-history'):
             expected = {}

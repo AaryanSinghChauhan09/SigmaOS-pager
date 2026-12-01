@@ -32,9 +32,9 @@ Not re-run in this pass (validated earlier in this branch's history, see the
 2026-09-06/07 record below, and not affected by the rebase or the six fixes):
 Bubblewrap HOME/network/write tests, `bin/omapager-run-helper status`.
 
-## 2026-09-09 (later same day) — Omarchy host: qmllint, QtTest, Bubblewrap, live session
+## 2026-09-09 (later same day) — SigmaOS host: qmllint, QtTest, Bubblewrap, live session
 
-Run directly on an Arch/Omarchy host with Quickshell, Hyprland, Bubblewrap and
+Run directly on an Arch/SigmaOS host with Quickshell, Hyprland, Bubblewrap and
 `wl-clipboard` present, closing every gap the previous pass on this same day
 listed under "Still required" except KDE Connect (no device or daemon on this
 host). Commands and exit codes below; the live-session results were produced
@@ -42,7 +42,7 @@ by driving the daemon's own IPC on the real desktop, then reverted.
 
 | Check | Result |
 | --- | --- |
-| `/usr/lib/qt6/bin/qmllint Service.qml Toast.qml Widget.qml DeedButton.qml` | Exit 0. 455 warnings, 0 errors — all in the documented unresolved Omarchy/Quickshell import/unqualified-access categories; none are runtime errors |
+| `/usr/lib/qt6/bin/qmllint Service.qml Toast.qml Widget.qml DeedButton.qml` | Exit 0. 455 warnings, 0 errors — all in the documented unresolved SigmaOS/Quickshell import/unqualified-access categories; none are runtime errors |
 | `QT_QPA_PLATFORM=offscreen ... qmltestrunner -input tests/tst_security.qml` | 4 passed, 0 failed (`initTestCase`, `test_markup_and_storage`, `test_urls`, `cleanupTestCase`) |
 | `python3 tests/sandbox.py` | Pass — real Bubblewrap namespaces: HOME contents denied, repo parent directory denied, network denied, scoped writes to `STATE`/`STATE/icons` succeed, OTP redacted on the synthetic store `put` |
 | `bin/omapager-run-helper status` | `{"bubblewrapAvailable": true, "sandboxOperational": true, "required": true, "unsandboxedFallback": false}` |
@@ -50,18 +50,18 @@ by driving the daemon's own IPC on the real desktop, then reverted.
 | `python3 tests/http_server.py` | Pass |
 | `bin/omapager-demo --list` | Pass (7 scenes, 25 notifications total) |
 
-### Live Omarchy session
+### Live SigmaOS session
 
-Installed via the real `omarchy plugin` CLI — `omarchy plugin validate` first
+Installed via the real `sigmaos plugin` CLI — `sigmaos plugin validate` first
 rejected the plugin folder (`bin/omapager-run-icon` etc. were committed
-symlinks to `omapager-run-helper` at the time; Omarchy's validator disallows
+symlinks to `omapager-run-helper` at the time; SigmaOS's validator disallows
 symlinks inside a plugin folder). That validator is not invoked by `plugin
 add`/`enable` for an already-present local folder, so install proceeded here,
-but this blocked the documented `omarchy plugin add <git-url>` path for
+but this blocked the documented `sigmaos plugin add <git-url>` path for
 anyone installing this plugin from git rather than a manual symlink — see
 "Helper launchers are regular files, not symlinks" below for the fix and its
 own validation pass. `shell.json` was backed up and its SHA-256 recorded first;
-`omarchy plugin disable omarchy.notifications` / `enable njpatel.omapager
+`sigmaos plugin disable sigmaos.notifications` / `enable njpatel.omapager
 center` brought the plugin up, and disable/enable in reverse plus `plugin
 remove njpatel.omapager` afterward restored it — `diff` against the backup
 and a repeat SHA-256 both confirmed `shell.json` came back byte-identical.
@@ -78,7 +78,7 @@ from the unrelated `OmaDisplay` and `axelkalo.agents` plugins).
 | Appear/disappear, stacking, expand/collapse | `probe`/`expand` IPC confirmed: 1→4 toasts, `expanded` true/false toggled correctly |
 | DND | `dnd` IPC on/off; a notification sent while on did not increment `count`; normal notifications resumed after `dnd` off |
 | Per-source snooze | Snoozing `app:notify-send` held a same-source notification (`count` stayed 0) but not a distinctly-named source (`notify-send -a OtherSrc`, `count` → 1); `unsnooze` restored delivery |
-| Restore across restart | A notification with a link and a phone number persisted, survived `omarchy-restart-shell`, and both `offer link`/`offer phone` still returned `performed` afterward |
+| Restore across restart | A notification with a link and a phone number persisted, survived `sigmaos-restart-shell`, and both `offer link`/`offer phone` still returned `performed` afterward |
 | OTP redaction | `Your verification code is 415926` persisted as `body:"[redacted]"`; recursive `grep -rl` for the digits across the whole state directory found nothing |
 | Link policy | `https://example.com/` → `offer link` = `performed` (opened). `https://paypal.com@evil.example/`, `http://0x7f.0x0.0x0.0x1/`, `file:///etc/passwd`, `javascript:alert(1)`, `http://127.0.0.1/admin` → all `none` (never reached the opener) |
 | Capacity | 130 concurrent synthetic notifications across 5 sources admitted exactly 100 (`count`); a further notification while at capacity did not raise it; one `quickshell` process throughout, no crash |
@@ -94,14 +94,14 @@ Not exercised in this pass, and explicitly left untested rather than faked:
 
 ## 2026-09-09 (third pass) — helper launchers are regular files, not symlinks
 
-The live-session pass above found that `omarchy plugin validate` rejects a
+The live-session pass above found that `sigmaos plugin validate` rejects a
 plugin folder containing symlinks, and that `bin/omapager-run-icon`,
 `bin/omapager-run-store` and `bin/omapager-run-kdeconnect` were committed as
 symlinks to `bin/omapager-run-helper` (an argv0-dispatch trick: the helper
 reads `Path(sys.argv[0]).name` to pick `icon`/`store`/`kdeconnect`). That
 validator isn't invoked by `plugin add`/`enable` on an already-local folder,
 which is how the previous pass installed it, but it blocks the documented
-`omarchy plugin add <git-url>` distribution path for anyone else.
+`sigmaos plugin add <git-url>` distribution path for anyone else.
 
 Fixed by replacing the three symlinks with regular executable Python files
 that `os.execv()` into `omapager-run-helper <kind> ...`, passing argv through
@@ -120,8 +120,8 @@ in `omapager-run-helper` designed for exactly this call shape.
 | `python3 tests/sandbox.py` | Pass |
 | `bin/omapager-run-helper status` | `{"bubblewrapAvailable": true, "sandboxOperational": true, "required": true, "unsandboxedFallback": false}` |
 | `bin/omapager-run-icon --help` / `bin/omapager-run-store restore` / `bin/omapager-run-store quiet` / `bin/omapager-run-kdeconnect list` | Each launcher exercised end-to-end through the real Bubblewrap sandbox with a safe, read-only verb; all returned the same output the pre-fix symlinks did |
-| `omarchy plugin validate <fresh checkout of this commit's tree>` | **Exit 0.** (Running it against the live working directory in place first failed — on `.venv/lib64`, this machine's own untracked venv, not this fix; a clean export of the exact tree passes) |
-| `omarchy plugin add <local clone of this branch>` | Exit 0. `git clone`s the branch, installs into `~/.config/omarchy/plugins/njpatel.omapager` with no symlinks, `omarchy plugin enable` brings it up, a sent notification is delivered (`count: 1`), sandbox reports operational; fully reverted afterward with a byte-identical `shell.json` |
+| `sigmaos plugin validate <fresh checkout of this commit's tree>` | **Exit 0.** (Running it against the live working directory in place first failed — on `.venv/lib64`, this machine's own untracked venv, not this fix; a clean export of the exact tree passes) |
+| `sigmaos plugin add <local clone of this branch>` | Exit 0. `git clone`s the branch, installs into `~/.config/sigmaos/plugins/njpatel.omapager` with no symlinks, `sigmaos plugin enable` brings it up, a sent notification is delivered (`count: 1`), sandbox reports operational; fully reverted afterward with a byte-identical `shell.json` |
 
 Not touched, per scope: `bin/omapager_http.py public_hostname()`'s documented
 hex-host follow-up, KDE Connect logic, and no new hardening features were
@@ -142,7 +142,7 @@ added — this is a packaging/compatibility fix only.
 | Static repository invariants | Pass |
 | Semgrep 1.176.1 custom rules | 4 rules, 16 targets, zero findings; not a whole-program proof |
 | OSV 2.3.8 | 67 locked development/test packages, no known issues returned by database |
-| qmllint on four production QML files | Exit 0; unresolved Omarchy/Quickshell import/type warnings remain |
+| qmllint on four production QML files | Exit 0; unresolved SigmaOS/Quickshell import/type warnings remain |
 | `git diff --check` | Pass |
 | Synthetic demo scene listing | Pass; listing only, no live scene injection |
 
@@ -194,7 +194,7 @@ the desktop's system Python by this patch.
   automated coverage mocks the bus and validates argv/logic only.
 - ~~Plugin-folder symlinks~~ — **resolved**: the hardened helper aliases were
   converted from Git symlinks to regular executable launchers because current
-  Omarchy validation rejects symlinks inside plugins. `omarchy plugin
+  SigmaOS validation rejects symlinks inside plugins. `sigmaos plugin
   validate` now passes on the exact branch head; see "helper launchers are
   regular files, not symlinks" above.
 - Remote-icon opt-in fetch, an explicit sender action button's D-Bus
@@ -215,8 +215,8 @@ PR description for the run links.
 ## Hosted draft checks
 
 The first Ubuntu 24.04 hosted run passed JS, Python, HTTP and actual Qt policy
-tests. Full-plugin qmllint then failed on unavailable Omarchy/Quickshell imports
+tests. Full-plugin qmllint then failed on unavailable SigmaOS/Quickshell imports
 (Qt's older linter treats those warnings as a failure). CI now uses qmlformat as
 a non-mutating production syntax parser, while keeping actual Qt policy tests.
-Full qmllint/type integration remains required on an Omarchy host. No blanket
+Full qmllint/type integration remains required on an SigmaOS host. No blanket
 continue-on-error or suppression of malformed QML was added.

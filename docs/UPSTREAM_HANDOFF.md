@@ -53,7 +53,7 @@ to `06f5117d4cca5730470100f3b7949933adccd839` while this branch was in review,
 across five commits: a reply-send-button trailing-edge/RTL fix (PR #3), moving
 the agent-instructions file from root `AGENTS.md` to `docs/DEVELOPING.md` (a
 marketplace-review requirement — a root `AGENTS.md` becomes ambient context
-for any coding agent the *installing* user runs, since Omarchy installs a
+for any coding agent the *installing* user runs, since SigmaOS installs a
 plugin's whole tree), and pinning `bin/omapager-icon`'s HTTP connections to
 checked public addresses. `hardening/main` was rebased onto the new upstream
 `main` rather than restarted, resolving conflicts semantically:
@@ -190,7 +190,7 @@ policy suite are integration-host checks pending re-run, not claimed here.
 This is syntax/static and unit-level evidence, not successful production UI
 execution. See [VALIDATION.md](VALIDATION.md) for exact commands and scope.
 
-Still needed: disposable live Omarchy rendering/interaction tests, a consenting
+Still needed: disposable live SigmaOS rendering/interaction tests, a consenting
 real KDE Connect phone, hosted CI/CodeQL run, repository reporting/secret-scanning
 settings, maintainer review and release provenance/signing. No release exists yet. The plan's long-term daemon/UI split is deliberately deferred
 until the incremental work is stable; it was not silently treated as implemented.

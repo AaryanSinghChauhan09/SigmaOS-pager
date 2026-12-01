@@ -11,6 +11,6 @@ A preferences and documentation cleanup following v1.1.0.
 
 ## Updating
 
-Run `omarchy restart shell` after updating. Existing configuration values are preserved. This patch does not change the network protections or optional Bubblewrap policy introduced in v1.1.0.
+Run `sigmaos restart shell` after updating. Existing configuration values are preserved. This patch does not change the network protections or optional Bubblewrap policy introduced in v1.1.0.
 
 [Changes since v1.1.0](https://github.com/njpatel/omapager/compare/v1.1.0...v1.1.1)

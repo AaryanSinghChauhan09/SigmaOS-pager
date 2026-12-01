@@ -20,7 +20,7 @@ spec=importlib.util.spec_from_loader('runner',loader)
 r=importlib.util.module_from_spec(spec);loader.exec_module(r)
 with tempfile.TemporaryDirectory(prefix='omapager-sandbox-') as tmp:
     r.HOME_DIR=Path(tmp)/'home';r.HOME_DIR.mkdir()
-    r.STATE=r.HOME_DIR/'.local/state/omarchy/omapager'
+    r.STATE=r.HOME_DIR/'.local/state/sigmaos/omapager'
     bwrap=r.bubblewrap_path();assert bwrap
     secret=r.HOME_DIR/'.ssh/id_test';secret.parent.mkdir();secret.write_text('synthetic secret')
     for kind in ('store','icon'):

@@ -57,7 +57,7 @@ function openExternalUrl(raw) {
 // App names are claims, not authentication. Screenshot editors retain their
 // existing policy; first-party file/crash actions have separate argument rules
 // and go through the activation helper rather than directly executing the hint.
-function parseOmarchyExecArgv(value) {
+function parseSigmaOSExecArgv(value) {
   if (Array.isArray(value)) {
     try { value = JSON.stringify(value) } catch (e) { return null }
   }
@@ -74,7 +74,7 @@ function parseOmarchyExecArgv(value) {
   var prog = parsed[0]
   if (!prog || prog.charAt(0) === "-") return null
   var base = prog.substring(prog.lastIndexOf("/") + 1)
-  if (base === "xdg-open" || base === "omarchy-agent-crash") {
+  if (base === "xdg-open" || base === "sigmaos-agent-crash") {
     if (prog !== base && prog !== "/usr/bin/" + base) return null
     if (base === "xdg-open") {
       if (parsed.length !== 2 || !safeLocalFilePath(parsed[1])) return null

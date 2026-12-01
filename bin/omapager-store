@@ -12,7 +12,7 @@
 #   held [N]         print the newest N that were never shown, newest first
 #   forget-all       empty the history
 #
-# Everything lives in ~/.local/state/omarchy/omapager/. It is state, not cache:
+# Everything lives in ~/.local/state/sigmaos/omapager/. It is state, not cache:
 # what you were told should survive a `rm -rf ~/.cache`. History is a log to
 # read back, not a queue to work through. Keeping it as one file per
 # notification means a half-written entry costs one notification instead of the
@@ -25,7 +25,7 @@ from omapager_files import private_dir, write_json, read_json, input_json
 import sys
 import time
 
-ROOT = os.path.expanduser("~/.local/state/omarchy/omapager")
+ROOT = os.path.expanduser("~/.local/state/sigmaos/omapager")
 LIVE = os.path.join(ROOT, "live")
 HISTORY = os.path.join(ROOT, "history")
 ICONS = os.path.join(ROOT, "icons")

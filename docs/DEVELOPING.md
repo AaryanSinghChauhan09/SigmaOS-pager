@@ -1,14 +1,14 @@
 # Working on omapager
 
-> Not called `AGENTS.md`, and not at the repository root, on purpose. Omarchy
-> installs a plugin's whole tree into `~/.config/omarchy/plugins/`, so a root
+> Not called `AGENTS.md`, and not at the repository root, on purpose. SigmaOS
+> installs a plugin's whole tree into `~/.config/sigmaos/plugins/`, so a root
 > agent-instruction file would become ambient context for any coding agent the
 > *installing user* happens to run — instructions they never chose to load.
 > Marketplace review raised it; this is the fix. If you keep a `CLAUDE.md`
 > symlink to this file locally, leave it untracked.
 
-A notification daemon for Omarchy (Quickshell/QML + Hyprland). It replaces
-`omarchy.notifications`, so that plugin must be in `disabledPlugins` or the two
+A notification daemon for SigmaOS (Quickshell/QML + Hyprland). It replaces
+`sigmaos.notifications`, so that plugin must be in `disabledPlugins` or the two
 fight over the `org.freedesktop.Notifications` bus name.
 
 ## How we review contributions
@@ -41,8 +41,8 @@ reads `shell.json` and pushes values onto the daemon. That is the only path.
 ```bash
 qmllint Service.qml            # CHECK THE EXIT CODE. Its stderr is easy to lose
                                # in a pipeline and a syntax error looks like silence
-omarchy-restart-shell          # reload
-omarchy-shell omapager probe   # what the daemon believes, as JSON
+sigmaos-restart-shell          # reload
+sigmaos-shell omapager probe   # what the daemon believes, as JSON
 bin/omapager-demo --list       # scenes; --scene routing prints its predictions first
 ```
 
@@ -57,9 +57,9 @@ looking at the old surface and will chase a bug that is not there. Touching any
 file in this directory also triggers a reload, which briefly makes IPC answer
 "target not found"; that is not a crash.
 
-**Never run `omarchy-refresh-shell`** — it resets `shell.json` to defaults.
+**Never run `sigmaos-refresh-shell`** — it resets `shell.json` to defaults.
 
-Restart with `omarchy-restart-shell`, and let it finish. Killing and relaunching
+Restart with `sigmaos-restart-shell`, and let it finish. Killing and relaunching
 by hand races: a second instance starting while the first is still coming up
 dies on the socket, and Quickshell writes a crash report and refuses to retry
 ("crashed within 10 seconds of launching"). Count instances with `pgrep -xc
@@ -159,7 +159,7 @@ deck selection, stale open keys, animation overlap and the empty state.
   below. Anchor on something that includes the whole binding, and read the
   journal afterwards — both of those sat there as warnings for a morning.
 
-**Omarchy**
+**SigmaOS**
 
 - `KeyboardPanel` dismisses by calling `close()` on its `owner`, and otherwise
   writes its own `open` property — which breaks your binding and leaves the
@@ -175,7 +175,7 @@ deck selection, stale open keys, animation overlap and the empty state.
 - Status glyphs are `Style.font.caption` in a `Style.bar.statusSlot`; bar
   *widgets* are bigger. Compare against the other indicators, not the widgets
   next to them.
-- Never edit `/usr/share/omarchy/` — package-owned, overwritten on update.
+- Never edit `/usr/share/sigmaos/` — package-owned, overwritten on update.
   Reading it is the best documentation there is.
 
 **Hyprland**
@@ -207,11 +207,11 @@ deck selection, stale open keys, animation overlap and the empty state.
 | --- | --- |
 | `omapager` | the daemon |
 | `omapager.panel` | the panel |
-| `notifications` | **Omarchy's own**, answered here so the five stock `SUPER + ,` keybindings keep working when the built-in service is disabled. Names and return values are the built-in service's, not ours — do not rename them |
+| `notifications` | **SigmaOS's own**, answered here so the five stock `SUPER + ,` keybindings keep working when the built-in service is disabled. Names and return values are the built-in service's, not ours — do not rename them |
 
 ## State
 
-`~/.local/state/omarchy/omapager/` — `live/` (what is on screen, for restoring
+`~/.local/state/sigmaos/omapager/` — `live/` (what is on screen, for restoring
 across a restart), `history/` (one file per notification), `icons/` (resolved
 per source), `quiet.json` (snoozes + silencing). It is state, not cache: it
 survives `rm -rf ~/.cache`.
@@ -230,9 +230,9 @@ Notification labels are plain text; only sanitized body markup is
 RichText. Store.sanitiseForPersistence and the Python store independently redact
 code-bearing notifications. Do not remove either boundary.
 
-Omarchy `omarchy-action` toasts carry `omarchy-exec-argv`. Click and the stock
+SigmaOS `sigmaos-action` toasts carry `sigmaos-exec-argv`. Click and the stock
 `notifications invokeLast` binding (Super+Alt+,) re-parse it through
-`Security.parseOmarchyExecArgv`. Screenshot editors (tensaku-edit, tensaku,
+`Security.parseSigmaOSExecArgv`. Screenshot editors (tensaku-edit, tensaku,
 satty, swappy, omasnap) retain their bare-name, /usr/bin and /usr/local/bin policy.
 Two additional actions accept only a bare name or /usr/bin spelling:
 
@@ -242,11 +242,11 @@ Two additional actions accept only a bare name or /usr/bin spelling:
   `/usr/bin/xdg-open` with an encoded file URI. Spaces, Unicode and URI punctuation
   in filenames are preserved. The desktop app reopens the path, so this does not
   prevent another same-user process racing a replacement after the check.
-- `omarchy-agent-crash` accepts a positive PID up to 2147483647. The stock command's
+- `sigmaos-agent-crash` accepts a positive PID up to 2147483647. The stock command's
   optional metadata is discarded before storing the action; it is not copied
-  into an agent prompt. The broker launches `$OMARCHY_PATH/bin/omarchy-agent-crash`
-  (default `/usr/share/omarchy`) with only the PID. The agent retrieves crash
-  details using that PID; a configured Omarchy agent is still required.
+  into an agent prompt. The broker launches `$SIGMAOS_PATH/bin/sigmaos-agent-crash`
+  (default `/usr/share/sigmaos`) with only the PID. The agent retrieves crash
+  details using that PID; a configured SigmaOS agent is still required.
 
 App names remain unauthenticated claims. These are explicit click capabilities,
 not proof that a notification really came from Taildrop or crash-watch. They run
@@ -341,10 +341,10 @@ Bubblewrap is optional unless requireSandbox is enabled. Pillow is optional for
 local icons and required for remote icons, whose automatic fetching can be disabled.
 Additional dependencies require an explicit security/compatibility review.
 
-`wl-clipboard` is **not** an Omarchy dependency and may simply be absent, so
+`wl-clipboard` is **not** an SigmaOS dependency and may simply be absent, so
 nothing may assume `wl-copy`. The copy buttons probe once at startup
 (`service.hasWlCopy`, reported by `probe`) and fall back to Qt's own clipboard,
-which loses `--sensitive` and nothing else — Omarchy's clipboard history is
+which loses `--sensitive` and nothing else — SigmaOS's clipboard history is
 `wl-paste --watch`, so it cannot be running either. A button that says "Copied"
 and copied nothing is the outcome to rule out. KDE Connect is different: it is
 the bridge that puts phone notifications on the bus at all, so without it that
@@ -352,7 +352,7 @@ half of the feature set has no input, not a degraded one.
 
 ## Font layout regression check
 
-Run `tests/font-layout.sh` on an Omarchy installation. It renders the actual
+Run `tests/font-layout.sh` on an SigmaOS installation. It renders the actual
 Toast and DeedButton components offscreen without starting a notification
 daemon. Three explicit control-typography profiles (12px monospace, 14px monospace
 and 12px proportional) each run 78 cases; card content retains the stock
@@ -368,8 +368,8 @@ notification font. Cases include:
   is extended until its measured text exceeds the available width.
 
 The long-label cases reach the expanded list, not just the More-only row.
-Set `OMARCHY_SHELL_DIR` if the shell is installed somewhere other than
-`/usr/share/omarchy/shell`.
+Set `SIGMAOS_SHELL_DIR` if the shell is installed somewhere other than
+`/usr/share/sigmaos/shell`.
 
 ## Native UI integration
 

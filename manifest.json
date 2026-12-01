@@ -5,7 +5,7 @@
   "version": "1.1.1",
   "author": "Neil Jagdish Patel",
   "license": "MIT",
-  "description": "Notifications for Omarchy: a stacking, grouping replacement for the built-in service, with markup parsing, resolved source icons, inline reply, and per-source snooze.",
+  "description": "Notifications for SigmaOS: a stacking, grouping replacement for the built-in service, with markup parsing, resolved source icons, inline reply, and per-source snooze.",
   "kinds": [
     "service",
     "bar-widget"

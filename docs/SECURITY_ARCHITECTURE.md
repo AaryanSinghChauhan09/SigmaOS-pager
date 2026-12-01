@@ -1,6 +1,6 @@
 # Hardened architecture
 
-No rewrite or daemon/UI split is introduced. The existing QML deck and Omarchy
+No rewrite or daemon/UI split is introduced. The existing QML deck and SigmaOS
 integration remain the application. Changes follow the implementation plan's
 incremental phases 0–8, followed by adversarial tests. Phase 9 is deferred pending
 integration stability, as the plan requires.
@@ -44,11 +44,11 @@ integration stability, as the plan requires.
    discovered KDE paths, and a second match immediately before send.
    The helper preserves the explicitly selected local session-bus socket; it
    does not substitute the host session when running inside a private session.
-   Omarchy `omarchy-action` toasts may also carry `omarchy-exec-argv`. That argv
+   SigmaOS `sigmaos-action` toasts may also carry `sigmaos-exec-argv`. That argv
    is re-parsed on activate, never written to history, and ignored from any
    other app. Screenshot editors tensaku-edit, tensaku, satty, swappy and omasnap
    retain their bare-name, /usr/bin and /usr/local/bin policy. The separate
-   `omapager-action` broker handles `xdg-open` and `omarchy-agent-crash` (bare or
+   `omapager-action` broker handles `xdg-open` and `sigmaos-agent-crash` (bare or
    /usr/bin spellings only). File opening requires one absolute local path with
    no traversal, controls or backslashes, not an arbitrary URL. At activation
    the broker rejects missing files, non-regular files, final symlinks, executable
@@ -57,10 +57,10 @@ integration stability, as the plan requires.
    validation are not prevented. Crash actions are reduced to a positive numeric
    PID before admission; sender-supplied process/command/signal metadata never
    reaches the agent prompt. Activation checks the PID again and invokes the
-   configured Omarchy installation's `bin/omarchy-agent-crash` with only that PID.
+   configured SigmaOS installation's `bin/sigmaos-agent-crash` with only that PID.
    Neither new executable is resolved through PATH. App names are claims, not
    provenance: these explicit actions are allowed capabilities for a claimed
-   `omarchy-action` sender, outside the background-helper sandbox. No command is
+   `sigmaos-action` sender, outside the background-helper sandbox. No command is
    launched on notification receipt or restored from history.
 
 ## Deliberate URL compatibility restrictions

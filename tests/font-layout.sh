@@ -2,7 +2,7 @@
 # Exercise actual Toast/DeedButton geometry without starting a notification daemon.
 set -euo pipefail
 plugin_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-shell_dir=${OMARCHY_SHELL_DIR:-/usr/share/omarchy/shell}
+shell_dir=${SIGMAOS_SHELL_DIR:-/usr/share/sigmaos/shell}
 test_dir=$(mktemp -d)
 trap 'rm -rf -- "$test_dir"' EXIT
 ln -s "$shell_dir/Commons" "$test_dir/Commons"

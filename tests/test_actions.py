@@ -67,21 +67,21 @@ class NotificationActions(unittest.TestCase):
             actions.action_command(['xdg-open', str(launcher)])
 
     def test_crash_uses_configured_installation_and_only_numeric_pid(self):
-        with patch.dict(os.environ, OMARCHY_PATH='/omarchy'):
-            self.assertEqual(actions.action_command(['omarchy-agent-crash', '12345']),
-                             ['/omarchy/bin/omarchy-agent-crash', '12345'])
+        with patch.dict(os.environ, SIGMAOS_PATH='/sigmaos'):
+            self.assertEqual(actions.action_command(['sigmaos-agent-crash', '12345']),
+                             ['/sigmaos/bin/sigmaos-agent-crash', '12345'])
             for pid in ['0', '-1', '01', '2147483648', '123\n', '--help', 'x' * 10000]:
                 with self.subTest(pid=pid), self.assertRaises(ValueError):
-                    actions.action_command(['omarchy-agent-crash', pid])
-        with patch.dict(os.environ, OMARCHY_PATH='relative'):
+                    actions.action_command(['sigmaos-agent-crash', pid])
+        with patch.dict(os.environ, SIGMAOS_PATH='relative'):
             with self.assertRaises(ValueError):
-                actions.action_command(['omarchy-agent-crash', '12345'])
+                actions.action_command(['sigmaos-agent-crash', '12345'])
 
     def test_broker_rejects_unknown_programs_and_extra_arguments(self):
         for argv in [[], ['sh', '-c'], ['/tmp/xdg-open', '/tmp/a'],
                      ['xdg-open', '/tmp/a', '/tmp/b'],
-                     ['omarchy-agent-crash', '12345', 'sender prompt'],
-                     ['omarchy-agent-crash', 12345]]:
+                     ['sigmaos-agent-crash', '12345', 'sender prompt'],
+                     ['sigmaos-agent-crash', 12345]]:
             with self.subTest(argv=argv), self.assertRaises(ValueError):
                 actions.action_command(argv)
 

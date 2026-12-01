@@ -3,7 +3,7 @@
 // Nothing held back, no sharing offer, nothing on the bar. omapager takes a
 // slot when it is keeping something from you - the desktop is silenced,
 // everything is snoozed, or one source is - and while a detected share is
-// waiting for a snooze decision. Otherwise it follows Omarchy's convention
+// waiting for a snooze decision. Otherwise it follows SigmaOS's convention
 // for inactive status icons and appears only while the bar centre is revealed.
 // A bell that is always there, always showing zero, is a permanent reminder of
 // nothing.
@@ -52,10 +52,10 @@ BarWidget {
   readonly property bool hasState: quiet || snoozed.length > 0
 
   // Shown when there is something to say, while the panel is open, and on the
-  // same bar-centre gesture that reveals Omarchy's own inactive indicators -
+  // same bar-centre gesture that reveals SigmaOS's own inactive indicators -
   // otherwise there would be no way back to silence once you left it.
   // `alwaysShow` keeps the slot whether or not there is anything to report -
-  // the same setting, and the same name, Omarchy's own Indicators widget has.
+  // the same setting, and the same name, SigmaOS's own Indicators widget has.
   // The icon appearing at all is the one moment the bar's centre still shifts,
   // because a widget that was not there is now taking a slot; holding the slot
   // open costs a permanently dim bell and buys a clock that never moves.
@@ -240,7 +240,7 @@ BarWidget {
   readonly property color silencedColour: Color.urgent
   readonly property color snoozedColour: Color.accent
 
-  // nf-md-bell-off, the glyph Omarchy's own Dnd indicator uses, so a silenced
+  // nf-md-bell-off, the glyph SigmaOS's own Dnd indicator uses, so a silenced
   // desktop looks the same whichever service is running; nf-md-bell-sleep, a
   // bell with a Z in it, for a snooze - which is a bell that will ring later
   // rather than one that has been switched off.
@@ -289,7 +289,7 @@ BarWidget {
   // KeyboardPanel dismisses itself by calling close() on its owner, and falls
   // back to writing its own `open` property when the owner has no such
   // function - which breaks the binding to this controller and leaves the
-  // panel stuck shut. Omarchy's Panel base exposes these three; a bar widget
+  // panel stuck shut. SigmaOS's Panel base exposes these three; a bar widget
   // acting as its own panel has to as well.
   function open() {
     settingsView = false
@@ -335,7 +335,7 @@ BarWidget {
   // The system's own clock, not one hardcoded here: 24-hour on this desktop,
   // "8:00 am" on a locale that does it that way. Qt takes it from LC_TIME.
   // "system" follows LC_TIME, which is what "12 or 24 hour" means on a Linux
-  // desktop. It is worth knowing that Omarchy's clock widget does not: it
+  // desktop. It is worth knowing that SigmaOS's clock widget does not: it
   // takes an explicit format string, so a bar pinned to 24-hour on a 12-hour
   // locale is a normal thing to have. Hence the override.
   readonly property string timeFormat: String(setting("timeFormat", "system"))
@@ -478,7 +478,7 @@ BarWidget {
     }
 
     // The resting state, which only appears while the bar's inactive
-    // indicators are being revealed. Same glyph and same dimming as Omarchy's
+    // indicators are being revealed. Same glyph and same dimming as SigmaOS's
     // own, so it sits in that row without announcing itself.
     Indicator {
       visible: !pager.hasState && !pager.sharingOfferPending
@@ -558,7 +558,7 @@ BarWidget {
     margin: pager.configuredEdgeSpacing
     open: pager.opened
     focusTarget: pager.settingsView ? settingsPage : keys
-    // 380 is what every core Omarchy panel is, bar the two that need to be
+    // 380 is what every core SigmaOS panel is, bar the two that need to be
     // wider (the clock's calendar, the weather's forecast). A panel that is
     // its own width is the thing you notice about it.
     contentWidth: panel.fittedContentWidth(Style.space(380))

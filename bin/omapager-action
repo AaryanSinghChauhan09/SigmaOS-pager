@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Activate the two non-editor Omarchy actions without a general exec capability."""
+"""Activate the two non-editor SigmaOS actions without a general exec capability."""
 import os
 from pathlib import Path
 import re
@@ -32,14 +32,14 @@ def action_command(argv):
     program, value = argv
     if program == "xdg-open":
         return ["/usr/bin/xdg-open", local_file_uri(value)]
-    if program == "omarchy-agent-crash":
+    if program == "sigmaos-agent-crash":
         if not re.fullmatch(r"[1-9][0-9]{0,9}", value) or int(value) > 2147483647:
             raise ValueError("invalid crash PID")
-        # OMARCHY_PATH is shell configuration, never notification input.
-        root = Path(os.environ.get("OMARCHY_PATH", "/usr/share/omarchy"))
+        # SIGMAOS_PATH is shell configuration, never notification input.
+        root = Path(os.environ.get("SIGMAOS_PATH", "/usr/share/sigmaos"))
         if not root.is_absolute():
-            raise ValueError("invalid Omarchy installation path")
-        return [str(root / "bin/omarchy-agent-crash"), value]
+            raise ValueError("invalid SigmaOS installation path")
+        return [str(root / "bin/sigmaos-agent-crash"), value]
     raise ValueError("unsupported notification action")
 
 

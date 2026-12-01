@@ -15,7 +15,7 @@
 - Enable private vulnerability reporting, secret scanning/push protection and
   branch review rules in the hosting repository; these cannot be enabled by a
   source-only patch. Never run untrusted PR code on a personal desktop runner.
-- Before release, exercise the synthetic UI scenarios in a disposable Omarchy
+- Before release, exercise the synthetic UI scenarios in a disposable SigmaOS
   session and test a real consenting KDE Connect device. Do not use personal
   notification captures. Check history off, DND, snooze, restore and uninstall.
 - Publish reviewed immutable tag, exact commit and SHA-256 checksums if packaging

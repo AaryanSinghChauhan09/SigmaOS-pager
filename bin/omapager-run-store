@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Regular launcher, not a symlink: Omarchy plugin validation rejects
+"""Regular launcher, not a symlink: SigmaOS plugin validation rejects
 symlinks inside a plugin directory. Execs the one sandbox implementation
 in omapager-run-helper with an explicit kind; no logic lives here."""
 import os

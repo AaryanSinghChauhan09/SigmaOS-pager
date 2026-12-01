@@ -76,7 +76,7 @@ SCENES = {
     # actually has an icon for - a notification with a letter tile in a demo
     # reads as a bug rather than as a fallback.
     "system": [
-        dict(app="Omarchy", icon="system-software-update", summary="Updates available",
+        dict(app="SigmaOS", icon="system-software-update", summary="Updates available",
              body="14 packages, including linux 6.17.4 and hyprland 0.52"),
         dict(app="Snapshots", icon="LimineSnapperSync", summary="Snapshot complete",
              body="pre-update root snapshot written in 4s"),
@@ -170,7 +170,7 @@ def identity(n):
 
 def scheme():
     """dark or light, as the daemon will ask for it."""
-    path = os.path.expanduser("~/.local/state/omarchy/current/theme/colors.toml")
+    path = os.path.expanduser("~/.local/state/sigmaos/current/theme/colors.toml")
     try:
         with open(path) as fh:
             for line in fh:
@@ -218,7 +218,7 @@ def helper_policy():
     # shell.json; an unavailable/pending policy must not bypass required mode.
     fetch, required = False, True
     try:
-        probe = json.loads(bounded_output(["omarchy-shell", "omapager", "probe"]))
+        probe = json.loads(bounded_output(["sigmaos-shell", "omapager", "probe"]))
         security = probe.get("security", {})
         if (security.get("mode") in ("sandboxed", "direct", "blocked")
                 and isinstance(security.get("required"), bool)
@@ -323,7 +323,7 @@ def replay(limit, match):
 def open_web_hosts():
     """Sites that already have a window on this desktop.
 
-    Omarchy's web apps carry their host in the Hyprland class -
+    SigmaOS's web apps carry their host in the Hyprland class -
     "chrome-web.whatsapp.com__-Default" - which is exactly how the daemon
     decides that a notification from web.whatsapp.com belongs to that window."""
     try:
@@ -372,7 +372,7 @@ def routing_scene():
 
 # Match the helper sandbox's private state root, independently of XDG overrides.
 DEMO_STATE = os.path.join(os.path.expanduser("~/.local/state"),
-                          "omarchy", "omapager", "reply-demo")
+                          "sigmaos", "omapager", "reply-demo")
 DEMO_FIXTURE = os.path.join(DEMO_STATE, "notification.json")
 DEMO_REPLY = os.path.join(DEMO_STATE, "reply.json")
 
@@ -387,7 +387,7 @@ def reply_scene():
 
 
 def clear():
-    subprocess.run(["omarchy-shell", "-q", "omapager", "clear"], check=False)
+    subprocess.run(["sigmaos-shell", "-q", "omapager", "clear"], check=False)
 
 
 def run(scenes, gap, timeout, shuffle):
