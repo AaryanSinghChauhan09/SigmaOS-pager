@@ -9,30 +9,30 @@
 
 [[IgnoredVulns]]
 id = "GHSA-5h93-6whr-6q8j"
-effectiveUntil = 2026-06-15
+ignoreUntil = 2026-06-15
 reason = "mcp 1.29.0 is pinned exactly by semgrep 1.189.0; no fixed release is resolvable yet"
 
 [[IgnoredVulns]]
 id = "GHSA-84m7-p3x7-pcfv"
-effectiveUntil = 2026-06-15
+ignoreUntil = 2026-06-15
 reason = "mcp 1.29.0 is pinned exactly by semgrep 1.189.0; no fixed release is resolvable yet"
 
 [[IgnoredVulns]]
 id = "GHSA-qx49-fqc8-xw99"
-effectiveUntil = 2026-06-15
+ignoreUntil = 2026-06-15
 reason = "mcp 1.29.0 is pinned exactly by semgrep 1.189.0; no fixed release is resolvable yet"
 
 [[IgnoredVulns]]
 id = "GHSA-rwrf-2pqf-9j8j"
-effectiveUntil = 2026-06-15
+ignoreUntil = 2026-06-15
 reason = "mcp 1.29.0 is pinned exactly by semgrep 1.189.0; no fixed release is resolvable yet"
 
 [[IgnoredVulns]]
 id = "GHSA-w4fh-qvv9-3v23"
-effectiveUntil = 2026-06-15
+ignoreUntil = 2026-06-15
 reason = "mcp 1.29.0 is pinned exactly by semgrep 1.189.0; no fixed release is resolvable yet"
 
 [[IgnoredVulns]]
 id = "GHSA-53pm-wgxf-c6qf"
-effectiveUntil = 2026-06-15
+ignoreUntil = 2026-06-15
 reason = "wcmatch 8.5.2 is constrained to <9 by semgrep 1.189.0; fixed wcmatch 11.x is unresolvable"
