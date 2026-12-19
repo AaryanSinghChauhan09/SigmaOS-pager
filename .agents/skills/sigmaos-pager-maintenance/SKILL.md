@@ -1,6 +1,6 @@
 ---
 name: sigmaos-pager-maintenance
-description: Maintain SigmaOS-pager (sigmaos): Maintain SigmaOS-pager implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-pager (sigmaos): Maintain SigmaOS-pager implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-pager Maintenance & Parity Skill
