@@ -1,6 +1,6 @@
 # SigmaOS-pager
 
-SigmaOS -pager component.
+> Forked from SigmaOS/omapager (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
