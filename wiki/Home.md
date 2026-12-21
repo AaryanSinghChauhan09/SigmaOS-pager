@@ -2,7 +2,7 @@
 
 ## Overview
 
-`SigmaOS-pager` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-pager` — Notification daemon for SigmaOS — grouped notifications, inline actions, screen-share snooze. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
