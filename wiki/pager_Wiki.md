@@ -1,6 +1,6 @@
 # SigmaOS-pager Component Wiki
 
-SigmaOS SigmaOS-pager component
+Notification daemon for SigmaOS — grouped notifications, inline actions, screen-share snooze
 
 ## Overview
 
