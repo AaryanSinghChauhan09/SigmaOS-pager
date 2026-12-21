@@ -1,7 +1,5 @@
 # SigmaOS-pager
 
-> Forked from SigmaOS/omapager (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-pager` is a SigmaOS component repository. It follows the fleet-wide

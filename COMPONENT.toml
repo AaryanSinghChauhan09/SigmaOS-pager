@@ -1,6 +1,6 @@
 [component]
 name = "sigmaos-pager"
-description = "SigmaOS component (fork of omacom/omapager)"
+description = "Notification daemon for SigmaOS — grouped notifications, inline actions, screen-share snooze"
 id = "sigmaos-pager"
 kind = "component"
 license = "GPL-3.0-or-later"
