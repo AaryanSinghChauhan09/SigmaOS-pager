@@ -27,5 +27,5 @@ reports promptly and agree a disclosure schedule with the reporter.
 
 Security fixes require regression tests and review. Use reviewed immutable tags
 or commits, not an unattended pull-and-restart update. See
-[architecture](docs/SECURITY_ARCHITECTURE.md), [threat model](docs/THREAT_MODEL.md)
-and [validation](docs/VALIDATION.md) for precise boundaries and limitations.
+[architecture](SECURITY_ARCHITECTURE.md), [threat model](THREAT_MODEL.md)
+and [validation](VALIDATION.md) for precise boundaries and limitations.
