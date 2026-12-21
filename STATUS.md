@@ -8,8 +8,8 @@
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-pager` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Not recorded in COMPONENT.toml
-- **Next Milestone:** Not recorded in COMPONENT.toml
+- **Test Evidence:** 8 dedicated test file(s) under tests/
+- **Next Milestone:** Tracked under `## What's next` below
 - **Primary Language & Build:** `Shell / Config` (no build manifest)
 - **Codebase Footprint:** 17 source file(s), 2607 non-empty LOC, 8 dedicated test file(s), Unit/Inline Tests: Yes
 - **CI Workflows:** `codeql.yml`, `security.yml`, `tests.yml`
