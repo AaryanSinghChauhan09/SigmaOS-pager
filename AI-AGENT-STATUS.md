@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-pager
-- **Description:** SigmaOS component (fork of omacom/omapager)
+- **Description:** Notification daemon for SigmaOS — grouped notifications, inline actions, screen-share snooze
 - **Implementation:** Rust — 1 source file(s), ~55 LOC + 2 shell script(s), ~94 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** `tests/` present · **CI workflows:** 4
-- **Last commit:** docs: refresh STATUS.md what's-next + skill maturity + generated snapshots (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** docs: normalize fork attribution + refresh README/wiki identity (2026-12-21)
+- **Working tree:** clean
 
 ## Connection status
 
