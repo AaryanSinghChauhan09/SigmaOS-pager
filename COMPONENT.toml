@@ -1,5 +1,5 @@
 [component]
-name = "sigmaos-pager"
+name = "SigmaOS-pager"
 description = "Notification daemon for SigmaOS — grouped notifications, inline actions, screen-share snooze"
 id = "sigmaos-pager"
 kind = "component"
